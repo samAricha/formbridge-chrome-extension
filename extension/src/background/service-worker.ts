@@ -15,12 +15,8 @@ import type {
   TransferStatus,
   ValidationIssue,
 } from '../core/types';
-import {
-  hasBlockingErrors,
-  resolveTransferStatus,
-  validatePostFill,
-  validatePreFill,
-} from '../core/validators';
+import { hasBlockingErrors, resolveTransferStatus, validatePostFill, validatePreFill } from '../core/validators';
+import { notifyTransferOutcome } from './notifications';
 
 const SESSION_STATE_KEY = 'cst_session_state';
 
@@ -191,10 +187,10 @@ async function sendHighlightRequest(
 async function handleRetrieveFromSource(): Promise<ActionResult<ActiveViewState>> {
   const { context, tabId } = await detectActiveContext();
   if (context.role !== 'source' || !context.workflowId || tabId === null) {
-    return {
-      ok: false,
-      error: context.reason ?? 'Switch to the source EMR page before retrieving data.',
-    };
+    const error =
+      context.reason ?? 'Switch to the source EMR page before retrieving data.';
+    await notifyTransferOutcome('Source Retrieval Unavailable', error);
+    return { ok: false, error };
   }
 
   const workflow = getWorkflowById(context.workflowId, WORKFLOW_MAPPINGS);
@@ -213,6 +209,7 @@ async function handleRetrieveFromSource(): Promise<ActionResult<ActiveViewState>
     });
   } catch (error) {
     const msg = error instanceof Error ? error.message : 'Failed to extract source page.';
+    await notifyTransferOutcome('Source Retrieval Failed', msg);
     return { ok: false, error: msg };
   }
 
@@ -220,9 +217,11 @@ async function handleRetrieveFromSource(): Promise<ActionResult<ActiveViewState>
     if (extraction?.issues?.length) {
       await sendHighlightRequest(tabId, extraction.issues, 'source');
     }
+    const error = extraction?.error ?? 'No response from source content script.';
+    await notifyTransferOutcome('Source Retrieval Failed', error);
     return {
       ok: false,
-      error: extraction?.error ?? 'No response from source content script.',
+      error,
       issues: extraction?.issues,
     };
   }
@@ -264,6 +263,10 @@ async function handleRetrieveFromSource(): Promise<ActionResult<ActiveViewState>
 
   await writeSessionState(nextSession);
   await sendHighlightRequest(tabId, preFillIssues, 'source');
+  await notifyTransferOutcome(
+    blockingCount > 0 ? 'Source Validation Issues Found' : 'Source Data Retrieved',
+    lastActionMessage,
+  );
 
   return {
     ok: true,
@@ -274,31 +277,33 @@ async function handleRetrieveFromSource(): Promise<ActionResult<ActiveViewState>
 async function handlePopulateTarget(): Promise<ActionResult<ActiveViewState>> {
   const currentSession = await readSessionState();
   if (!currentSession.record) {
-    return {
-      ok: false,
-      error: 'No captured source record in session. Retrieve data from the source page first.',
-    };
+    const error =
+      'No captured source record in session. Retrieve data from the source page first.';
+    await notifyTransferOutcome('Target Population Blocked', error);
+    return { ok: false, error };
   }
 
   const { context, tabId } = await detectActiveContext();
   if (context.role !== 'target' || tabId === null) {
-    return {
-      ok: false,
-      error: context.reason ?? 'Switch to the target submission portal before populating.',
-    };
+    const error =
+      context.reason ?? 'Switch to the target submission portal before populating.';
+    await notifyTransferOutcome('Target Population Unavailable', error);
+    return { ok: false, error };
   }
 
   if (context.workflowId !== currentSession.record.workflowId) {
-    return {
-      ok: false,
-      error: 'Active target page belongs to a different workflow than the captured record.',
-    };
+    const error =
+      'Active target page belongs to a different workflow than the captured record.';
+    await notifyTransferOutcome('Target Population Blocked', error);
+    return { ok: false, error };
   }
 
   if (hasBlockingErrors(currentSession.record.preFillIssues)) {
+    const error = 'Cannot populate target form while pre-fill validation errors exist.';
+    await notifyTransferOutcome('Target Population Blocked', error);
     return {
       ok: false,
-      error: 'Cannot populate target form while pre-fill validation errors exist.',
+      error,
       issues: currentSession.record.preFillIssues,
     };
   }
@@ -319,14 +324,14 @@ async function handlePopulateTarget(): Promise<ActionResult<ActiveViewState>> {
     });
   } catch (error) {
     const msg = error instanceof Error ? error.message : 'Failed to populate target page.';
+    await notifyTransferOutcome('Target Population Failed', msg);
     return { ok: false, error: msg };
   }
 
   if (!population?.ok) {
-    return {
-      ok: false,
-      error: population?.error ?? 'No response from target content script.',
-    };
+    const error = population?.error ?? 'No response from target content script.';
+    await notifyTransferOutcome('Target Population Failed', error);
+    return { ok: false, error };
   }
 
   const postFillIssues = validatePostFill(workflow, currentSession.record, population.data);
@@ -352,6 +357,10 @@ async function handlePopulateTarget(): Promise<ActionResult<ActiveViewState>> {
 
   await writeSessionState(nextSession);
   await sendHighlightRequest(tabId, postFillIssues, 'target');
+  await notifyTransferOutcome(
+    hasPostErrors ? 'Target Consistency Errors' : 'Target Form Populated',
+    lastActionMessage,
+  );
 
   return {
     ok: true,
