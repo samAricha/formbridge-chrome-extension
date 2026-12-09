@@ -75,16 +75,7 @@ function attachFileToInput(
 
   const transfer = new DataTransfer();
   transfer.items.add(file);
-
-  const filesDescriptor = Object.getOwnPropertyDescriptor(
-    HTMLInputElement.prototype,
-    'files',
-  );
-  if (filesDescriptor?.set) {
-    filesDescriptor.set.call(fileInput, transfer.files);
-  } else {
-    fileInput.files = transfer.files;
-  }
+  fileInput.files = transfer.files;
 
   dispatchControlEvents(fileInput);
 
