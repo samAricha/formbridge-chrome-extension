@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+extension/dist/
+extension/artifacts/
+mock-apps/*/dist/
+*.zip
+*.log
+.DS_Store
+.env
+.env.*
+

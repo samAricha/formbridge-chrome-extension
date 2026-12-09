@@ -1,0 +1,29 @@
+{
+  "name": "cross-system-transfer-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "extension"
+  ],
+  "scripts": {
+    "lint": "npm run lint:eslint && npm run lint:types",
+    "lint:eslint": "eslint .",
+    "lint:types": "npm --workspace=extension run typecheck",
+    "test": "npm --workspace=extension run test",
+    "build": "npm --workspace=extension run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/chrome": "^0.0.287",
+    "@types/node": "^22.10.0",
+    "eslint": "^9.17.0",
+    "jsdom": "^25.0.1",
+    "jszip": "^3.10.1",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0",
+    "vite": "^6.0.6",
+    "vitest": "^3.0.4"
+  }
+}
+
