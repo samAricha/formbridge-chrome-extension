@@ -15,6 +15,7 @@
     "lint:types": "npm --workspace=extension run typecheck && npm --workspace=mock-apps/source-app run typecheck && npm --workspace=mock-apps/target-app run typecheck",
     "test": "npm --workspace=extension run test",
     "build": "npm --workspace=extension run build && npm --workspace=mock-apps/source-app run build && npm --workspace=mock-apps/target-app run build",
+    "package:zip": "npm --workspace=extension run package:zip",
     "dev:mocks": "node mock-apps/scripts/dev.mjs"
   },
   "devDependencies": {
