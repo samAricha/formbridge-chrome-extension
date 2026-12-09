@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Northbridge Mock EMR — Patient Summary</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-inner">
+        <div>
+          <p class="eyebrow">SYNTHETIC DEMO SYSTEM • ORIGIN localhost:5173</p>
+          <h1>Northbridge Mock EMR</h1>
+        </div>
+        <div class="demo-controls">
+          <label for="preset-select">Scenario preset</label>
+          <select id="preset-select" name="preset">
+            <option value="valid">Valid Patient (Elena Vance)</option>
+            <option value="leap-year">Leap-Year DOB (2024-02-29)</option>
+            <option value="invalid-data">Invalid Data (Validation Demo)</option>
+          </select>
+          <button id="reload-btn" type="button">Reload Summary</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <section
+        class="card"
+        data-app="mock-emr"
+        aria-labelledby="patient-summary-heading"
+      >
+        <div class="card-header">
+          <h2 id="patient-summary-heading">Patient Clinical Summary</h2>
+          <span id="render-badge" class="badge" role="status" aria-live="polite">
+            Loading EMR record…
+          </span>
+        </div>
+
+        <div id="emr-loading" class="loading-box">
+          <p>Fetching patient summary from mock clinical view (600 ms simulated delay)…</p>
+          <progress aria-label="Loading patient summary"></progress>
+        </div>
+
+        <div id="emr-content" hidden></div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
+

@@ -1,0 +1,11 @@
+{
+  "name": "@cross-transfer/mock-apps",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "typecheck": "npm --prefix source-app run typecheck",
+    "build": "npm --prefix source-app run build"
+  }
+}
