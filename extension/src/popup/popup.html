@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cross-System Data Transfer</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <header class="popup-header">
+      <div class="title-row">
+        <h1>Data Transfer</h1>
+        <span id="status-badge" class="status-badge status-idle">Idle</span>
+      </div>
+      <p class="subtitle">Mock EMR → Submission Portal (Local Only)</p>
+    </header>
+
+    <main class="popup-main">
+      <section class="panel" aria-labelledby="context-heading">
+        <h2 id="context-heading">Active Page Context</h2>
+        <p id="context-role" class="context-role">Checking active tab…</p>
+        <p id="context-detail" class="context-detail"></p>
+      </section>
+
+      <section class="actions" aria-label="Transfer controls">
+        <button id="btn-retrieve" type="button" class="btn btn-primary" disabled>
+          Retrieve from Source
+        </button>
+        <button id="btn-populate" type="button" class="btn btn-success" disabled>
+          Populate Target Form
+        </button>
+        <button id="btn-clear" type="button" class="btn btn-secondary" disabled>
+          Clear Session
+        </button>
+      </section>
+
+      <div
+        id="feedback-banner"
+        class="feedback"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
+
+      <section id="validation-section" class="panel" aria-labelledby="validation-heading" hidden>
+        <h2 id="validation-heading">Validation Results</h2>
+        <ul id="validation-list" class="issue-list"></ul>
+      </section>
+
+      <details id="preview-details" class="panel" hidden>
+        <summary>Captured &amp; Normalized Payload</summary>
+        <dl id="preview-list" class="preview-list"></dl>
+      </details>
+    </main>
+
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>
+
