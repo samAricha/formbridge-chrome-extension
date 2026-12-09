@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BorderHealth Mock Portal — External Submission</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-inner">
+        <div>
+          <p class="eyebrow">SYNTHETIC DEMO PORTAL • ORIGIN localhost:5174</p>
+          <h1>External Health Declaration Portal</h1>
+        </div>
+        <span class="badge">Local Demo Mode (No Network Submission)</span>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <section
+        class="card"
+        data-app="mock-submission-portal"
+        aria-labelledby="portal-heading"
+      >
+        <h2 id="portal-heading">Applicant Clearance Submission</h2>
+        <p class="intro">
+          Enter synthetic applicant details below or populate them with the
+          browser extension.
+        </p>
+
+        <form data-form="submission-form" id="submission-form" novalidate>
+          <div class="field-group">
+            <label for="applicant-full-name">
+              Applicant Full Name <span aria-hidden="true">*</span>
+            </label>
+            <span id="controlled-hint" class="hint">
+              Framework-style controlled input (syncs only via tracked
+              <code>input</code> events).
+            </span>
+            <input
+              type="text"
+              id="applicant-full-name"
+              name="applicant_full_name"
+              aria-describedby="controlled-hint controlled-state-indicator"
+              required
+            />
+            <span
+              id="controlled-state-indicator"
+              class="state-pill"
+              role="status"
+              aria-live="polite"
+            >
+              Controlled state: (empty)
+            </span>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="birth-date-dmy">
+                Birth Date (DD/MM/YYYY) <span aria-hidden="true">*</span>
+              </label>
+              <span id="dob-hint" class="hint">Format: DD/MM/YYYY</span>
+              <input
+                type="text"
+                id="birth-date-dmy"
+                name="birth_date_dmy"
+                pattern="\d{2}/\d{2}/\d{4}"
+                aria-describedby="dob-hint"
+                required
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="travel-doc-id">
+                Travel Document / Passport ID <span aria-hidden="true">*</span>
+              </label>
+              <span id="passport-hint" class="hint">
+                Uppercase alphanumeric (6–12 characters)
+              </span>
+              <input
+                type="text"
+                id="travel-doc-id"
+                name="travel_doc_id"
+                aria-describedby="passport-hint"
+                autocorrect="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                required
+              />
+            </div>
+          </div>
+
+          <fieldset class="field-group radio-fieldset">
+            <legend>Biological Sex <span aria-hidden="true">*</span></legend>
+            <div class="radio-row">
+              <label class="radio-option" for="sex-f">
+                <input type="radio" id="sex-f" name="biological_sex" value="F" required />
+                <span>Female (F)</span>
+              </label>
+              <label class="radio-option" for="sex-m">
+                <input type="radio" id="sex-m" name="biological_sex" value="M" />
+                <span>Male (M)</span>
+              </label>
+              <label class="radio-option" for="sex-x">
+                <input type="radio" id="sex-x" name="biological_sex" value="X" />
+                <span>Other / Non-binary (X)</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="citizenship-country">
+                Citizenship Country <span aria-hidden="true">*</span>
+              </label>
+              <select id="citizenship-country" name="citizenship_country" required>
+                <option value="">Select country…</option>
+                <option value="AU">Australia (AU)</option>
+                <option value="AT">Austria (AT)</option>
+                <option value="BE">Belgium (BE)</option>
+                <option value="BR">Brazil (BR)</option>
+                <option value="CA">Canada (CA)</option>
+                <option value="CN">China (CN)</option>
+                <option value="DK">Denmark (DK)</option>
+                <option value="FI">Finland (FI)</option>
+                <option value="FR">France (FR)</option>
+                <option value="DE">Germany (DE)</option>
+                <option value="IN">India (IN)</option>
+                <option value="IE">Ireland (IE)</option>
+                <option value="IT">Italy (IT)</option>
+                <option value="JP">Japan (JP)</option>
+                <option value="MX">Mexico (MX)</option>
+                <option value="NL">Netherlands (NL)</option>
+                <option value="NZ">New Zealand (NZ)</option>
+                <option value="NO">Norway (NO)</option>
+                <option value="PL">Poland (PL)</option>
+                <option value="PT">Portugal (PT)</option>
+                <option value="SG">Singapore (SG)</option>
+                <option value="ZA">South Africa (ZA)</option>
+                <option value="KR">South Korea (KR)</option>
+                <option value="ES">Spain (ES)</option>
+                <option value="SE">Sweden (SE)</option>
+                <option value="CH">Switzerland (CH)</option>
+                <option value="GB">United Kingdom (GB)</option>
+                <option value="US">United States (US)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="exam-date">
+                Medical Examination Date <span aria-hidden="true">*</span>
+              </label>
+              <input type="date" id="exam-date" name="exam_date" required />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="screening-outcome">
+              Screening Outcome Summary <span aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="screening-outcome"
+              name="screening_outcome"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="supporting-document">Supporting Medical Report (PDF)</label>
+            <span id="file-hint" class="hint">Accepted: .pdf (max 2 MB)</span>
+            <input
+              type="file"
+              id="supporting-document"
+              name="supporting_document"
+              accept=".pdf,application/pdf"
+              aria-describedby="file-hint file-status"
+            />
+            <span id="file-status" class="state-pill">No file attached</span>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn-primary">Submit Declaration</button>
+            <button type="reset" class="btn-secondary">Reset Form</button>
+          </div>
+        </form>
+
+        <section
+          id="submission-result"
+          class="result-box"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></section>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
+

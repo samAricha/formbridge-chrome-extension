@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "typecheck": "npm --prefix source-app run typecheck",
-    "build": "npm --prefix source-app run build"
+    "typecheck": "npm --prefix source-app run typecheck && npm --prefix target-app run typecheck",
+    "build": "npm --prefix source-app run build && npm --prefix target-app run build"
   }
 }

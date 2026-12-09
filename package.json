@@ -6,14 +6,15 @@
   "workspaces": [
     "extension",
     "mock-apps",
-    "mock-apps/source-app"
+    "mock-apps/source-app",
+    "mock-apps/target-app"
   ],
   "scripts": {
     "lint": "npm run lint:eslint && npm run lint:types",
     "lint:eslint": "eslint .",
-    "lint:types": "npm --workspace=extension run typecheck && npm --workspace=mock-apps/source-app run typecheck",
+    "lint:types": "npm --workspace=extension run typecheck && npm --workspace=mock-apps/source-app run typecheck && npm --workspace=mock-apps/target-app run typecheck",
     "test": "npm --workspace=extension run test",
-    "build": "npm --workspace=extension run build && npm --workspace=mock-apps/source-app run build",
+    "build": "npm --workspace=extension run build && npm --workspace=mock-apps/source-app run build && npm --workspace=mock-apps/target-app run build",
     "dev:mocks": "node mock-apps/scripts/dev.mjs"
   },
   "devDependencies": {
