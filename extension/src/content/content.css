@@ -1,0 +1,35 @@
+.cst-field-error {
+  outline: 2px solid #b42318 !important;
+  outline-offset: 2px !important;
+  background-color: #fef3f2 !important;
+}
+
+.cst-field-warning {
+  outline: 2px solid #b54708 !important;
+  outline-offset: 2px !important;
+  background-color: #fffaeb !important;
+}
+
+.cst-inline-marker {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.cst-inline-marker--error {
+  background-color: #fef3f2;
+  color: #b42318;
+  border: 1px solid #fecdca;
+}
+
+.cst-inline-marker--warning {
+  background-color: #fffaeb;
+  color: #b54708;
+  border: 1px solid #fedf89;
+}
+
