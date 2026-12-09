@@ -1,7 +1,10 @@
 import { WORKFLOW_MAPPINGS } from '../config/mappings';
+import { sanitizeText } from './sanitizer';
+import { applyCanonicalTransforms, applyTargetFormat } from './transformers';
 import type {
   CanonicalFieldKey,
   FieldMapping,
+  MappedFieldValue,
   WorkflowMapping,
 } from './types';
 
@@ -37,4 +40,35 @@ export function getTargetSelectors(workflow: WorkflowMapping): string[] {
     fieldSelectors.push(workflow.attachment.target.selector);
   }
   return fieldSelectors;
+}
+
+export function buildMappedFieldValue(
+  field: FieldMapping,
+  rawInput: string,
+): MappedFieldValue {
+  const raw = sanitizeText(rawInput);
+  const canonical = applyCanonicalTransforms(raw, field.canonicalTransforms);
+  const targetValue = applyTargetFormat(canonical, field.targetFormat);
+
+  return {
+    key: field.key,
+    label: field.label,
+    raw,
+    canonical,
+    targetValue,
+    sourceSelector: field.source.selector,
+    targetSelector: field.target.selector,
+    inputType: field.target.inputType,
+  };
+}
+
+export function buildMappedFields(
+  workflow: WorkflowMapping,
+  rawFields: Partial<Record<CanonicalFieldKey, string>>,
+): Record<CanonicalFieldKey, MappedFieldValue> {
+  const result = {} as Record<CanonicalFieldKey, MappedFieldValue>;
+  for (const field of workflow.fields) {
+    result[field.key] = buildMappedFieldValue(field, rawFields[field.key] ?? '');
+  }
+  return result;
 }
